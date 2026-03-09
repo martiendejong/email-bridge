@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="EmailBridge.API/EmailBridge.API.csproj" />
+  <Project Path="EmailBridge.Core/EmailBridge.Core.csproj" />
+  <Project Path="EmailBridge.Infrastructure/EmailBridge.Infrastructure.csproj" />
+</Solution>

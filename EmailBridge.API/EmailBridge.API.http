@@ -1,0 +1,6 @@
+@EmailBridge.API_HostAddress = http://localhost:5026
+
+GET {{EmailBridge.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
