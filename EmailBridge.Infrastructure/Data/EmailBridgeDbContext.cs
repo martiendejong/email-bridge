@@ -13,6 +13,7 @@ public class EmailBridgeDbContext : DbContext
     public DbSet<ApiConnection> ApiConnections => Set<ApiConnection>();
     public DbSet<EmailAccount> EmailAccounts => Set<EmailAccount>();
     public DbSet<SyncedMessage> SyncedMessages => Set<SyncedMessage>();
+    public DbSet<AuthToken> AuthTokens => Set<AuthToken>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -80,6 +81,22 @@ public class EmailBridgeDbContext : DbContext
             entity.HasOne(e => e.EmailAccount)
                 .WithMany(a => a.SyncedMessages)
                 .HasForeignKey(e => e.EmailAccountId)
+                .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        // AuthToken configuration
+        modelBuilder.Entity<AuthToken>(entity =>
+        {
+            entity.HasKey(e => e.Id);
+            entity.HasIndex(e => e.Token);
+            entity.Property(e => e.Token).IsRequired().HasMaxLength(255);
+            entity.Property(e => e.TokenType).IsRequired().HasMaxLength(50);
+            entity.Property(e => e.ExpiresAt).IsRequired();
+            entity.Property(e => e.CreatedAt).IsRequired();
+
+            entity.HasOne(e => e.User)
+                .WithMany()
+                .HasForeignKey(e => e.UserId)
                 .OnDelete(DeleteBehavior.Cascade);
         });
     }

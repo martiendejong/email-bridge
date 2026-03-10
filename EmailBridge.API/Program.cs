@@ -80,9 +80,16 @@ using (var scope = app.Services.CreateScope())
 // Configure the HTTP request pipeline
 app.UseCors();
 
+// Enable static files (for wwwroot folder)
+app.UseDefaultFiles();
+app.UseStaticFiles();
+
 app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
+
+// Fallback to index.html for SPA routing
+app.MapFallbackToFile("index.html");
 
 app.Run();

@@ -57,6 +57,43 @@ namespace EmailBridge.Infrastructure.Data.Migrations
                     b.ToTable("ApiConnections");
                 });
 
+            modelBuilder.Entity("EmailBridge.Core.Entities.AuthToken", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("ExpiresAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Token")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("TokenType")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("UsedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Token");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("AuthTokens");
+                });
+
             modelBuilder.Entity("EmailBridge.Core.Entities.EmailAccount", b =>
                 {
                     b.Property<int>("Id")
@@ -213,6 +250,17 @@ namespace EmailBridge.Infrastructure.Data.Migrations
                 {
                     b.HasOne("EmailBridge.Core.Entities.User", "User")
                         .WithMany("ApiConnections")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("EmailBridge.Core.Entities.AuthToken", b =>
+                {
+                    b.HasOne("EmailBridge.Core.Entities.User", "User")
+                        .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
